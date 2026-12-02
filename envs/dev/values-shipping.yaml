@@ -108,6 +108,7 @@ startupProbe:
     httpGet:
       path: /health
       port: 8080
+    initialDelaySeconds: 20
     failureThreshold: 10
     periodSeconds: 10
 readinessProbe:
@@ -116,7 +117,7 @@ readinessProbe:
     httpGet:
       path: /health
       port: 8080
-    initialDelaySeconds: 15
+    initialDelaySeconds: 30
     periodSeconds: 10
 livenessProbe:
   enabled: true
@@ -124,7 +125,7 @@ livenessProbe:
     httpGet:
       path: /health
       port: 8080
-    initialDelaySeconds: 20
+    initialDelaySeconds: 30
     periodSeconds: 30
 # ---------------------------------------------------
 # Autoscaling
