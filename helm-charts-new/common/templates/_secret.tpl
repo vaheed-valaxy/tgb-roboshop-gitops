@@ -6,11 +6,11 @@ kind: Secret
 metadata:
   name: {{ .Values.secret.name }}                            # shopverse-secret
   # namespace: {{ .Values.namespace }}                       # shopverse-dev
-  type: Opaque
   {{- with .Values.labels }}
   labels:
   {{- toYaml . | nindent 4 }}
   {{- end }}
+type: Opaque
 {{- if .Values.secret.values }}
 data:
   {{- range $key, $value := .Values.secret.values }}
