@@ -44,7 +44,7 @@ service:
 # ---------------------------------------------------
 annotations:
   enabled: false
-  enable_checksum: true
+  enable_checksum: false
   checksum_file: configmap.yaml
   values:
     reloader.stakater.com/auto: "true"
