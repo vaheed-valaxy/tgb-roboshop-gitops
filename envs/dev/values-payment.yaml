@@ -35,7 +35,7 @@ deployment:
 # Service
 # ---------------------------------------------------
 service:
-  name: payment-svc
+  name: payment                  # payment-svc
   type: ClusterIP
   port: 8080
   targetPort: 8080
@@ -74,11 +74,11 @@ configmap:
   enabled: true
   name: payment-configmap
   values:
-    CART_HOST: "cart-svc"
+    CART_HOST: "cart"           # "cart-svc"
     CART_PORT: "8080"
-    USER_HOST: "user-svc"
+    USER_HOST: "user"           # "user-svc"
     USER_PORT: "8080"
-    AMQP_HOST: "rabbitmq-svc"
+    AMQP_HOST: "rabbitmq"       # "rabbitmq-svc"
 secret:
   create: false      # Creates through ESO
   name: roboshop-dev-mysql-jwt-credentials   
