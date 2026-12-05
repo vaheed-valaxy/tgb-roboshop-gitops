@@ -78,16 +78,15 @@ configmap:
     REDIS_URL: "redis://redis-svc:6379"
     MONGO_URL: "mongodb://mongodb-svc:27017/users"
 secret:
-  create: false # Creates through ESO 
-  name: roboshop-dev-postgre-jwt-credentials
-     
+  create: false      # Creates through ESO 
+  name: roboshop-dev-mysql-jwt-credentials    
 envFrom:
   enabled: true
   values:
     - configMapRef:
         name: user-configmap
     # - secretRef:
-    #     name: roboshop-dev-postgre-jwt-credentials # Creates through ESO   
+    #     name: roboshop-dev-mysql-jwt-credentials # Creates through ESO   
 # ---------------------------------------------------
 # Limits & Requests
 # ---------------------------------------------------
@@ -109,7 +108,8 @@ startupProbe:
     httpGet:
       path: /
       port: 8080
-    failureThreshold: 10
+    initialDelaySeconds: 10
+    failureThreshold: 15
     periodSeconds: 10
 readinessProbe:
   enabled: true
@@ -117,7 +117,8 @@ readinessProbe:
     httpGet:
       path: /
       port: 8080
-    initialDelaySeconds: 15
+    initialDelaySeconds: 10
+    failureThreshold: 5
     periodSeconds: 10
 livenessProbe:
   enabled: true
@@ -126,7 +127,8 @@ livenessProbe:
       path: /
       port: 8080
     initialDelaySeconds: 20
-    periodSeconds: 30
+    failureThreshold: 5
+    periodSeconds: 20
 # ---------------------------------------------------
 # Autoscaling
 # ---------------------------------------------------
