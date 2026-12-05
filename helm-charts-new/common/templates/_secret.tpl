@@ -12,7 +12,7 @@ metadata:
   {{- end }}
 type: Opaque
 {{- if .Values.secret.values }}
-data:
+stringData:
   {{- range $key, $value := .Values.secret.values }}
   {{ $key }}: {{ $value | quote }}
   {{- end }}
