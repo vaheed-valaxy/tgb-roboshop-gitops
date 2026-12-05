@@ -1,6 +1,6 @@
 {{- define "common.configmap" }}
 
-{{- if (.Values.configmap.enabled) | default false) }}
+{{- if (.Values.configmap.enabled | default false) }}
 apiVersion: v1
 kind: ConfigMap
 metadata:
