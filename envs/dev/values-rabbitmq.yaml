@@ -35,7 +35,7 @@ deployment:
 # Service
 # ---------------------------------------------------
 service:
-  name: rabbitmq-svc
+  name: rabbitmq               # rabbitmq-svc
   type: ClusterIP
   port: 5672
   targetPort: 5672
