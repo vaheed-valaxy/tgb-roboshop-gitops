@@ -77,8 +77,8 @@ configmap:
     MONGO: "true"
     MONGO_URL: "mongodb://mongodb:27017/catalogue"
 secret:
-  name: roboshop-dev-mysql-jwt-credentials
-  create: false             # Creates through ESO    
+  create: false      # Creates through ESO
+  name: roboshop-dev-mysql-jwt-credentials    
 envFrom:
   enabled: true
   values:
