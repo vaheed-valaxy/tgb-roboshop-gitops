@@ -35,7 +35,7 @@ deployment:
 # Service
 # ---------------------------------------------------
 service:
-  name: shipping-svc
+  name: shipping               # shipping-svc
   type: ClusterIP
   port: 8080
   targetPort: 8080
@@ -74,7 +74,7 @@ configmap:
   enabled: true
   name: shipping-configmap
   values:
-    CART_ENDPOINT: "cart-svc:8080"
+    CART_ENDPOINT: "cart:8080"       # "cart-svc:8080"
     DB_HOST: "roboshop-dev-mysql.ca9aykaigakf.us-east-1.rds.amazonaws.com"
 secret:
   create: false      # Creates through ESO 
