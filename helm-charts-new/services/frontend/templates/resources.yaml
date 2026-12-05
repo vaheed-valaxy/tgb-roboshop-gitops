@@ -1,10 +1,12 @@
 {{ include "common.configmap" . }}
 ---
+{{ include "common.secret" . }}
+---
 {{ include "common.serviceAccount" . }}
 ---
-{{ include "common.deployment" . }}
----
 {{ include "common.service" . }}
+---
+{{ include "common.deployment" . }}
 ---
 {{ include "common.hpa" . }}
 ---
