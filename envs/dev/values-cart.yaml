@@ -35,7 +35,7 @@ deployment:
 # Service
 # ---------------------------------------------------
 service:
-  name: cart-svc
+  name: cart               # cart-svc
   type: ClusterIP
   port: 8080
   targetPort: 8080
