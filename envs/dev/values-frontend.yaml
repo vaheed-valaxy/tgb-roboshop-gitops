@@ -71,7 +71,7 @@ containerSecurityContext:
 # Configmaps & Secrets
 # ---------------------------------------------------
 configmap:
-  enabled: true
+  enabled: false
   name: frontend-configmap
   values:
     ENVIRONMENT: "dev"
@@ -88,9 +88,9 @@ configmap:
     SNS_TOPIC_ARN: ""
 secret:
   name: roboshop-dev-postgre-jwt-credentials
-  create: false # Creates through ESO    
+  create: false       # Creates through ESO    
 envFrom:
-  enabled: true
+  enabled: false
   values:
     - configMapRef:
         name: frontend-configmap
@@ -117,7 +117,8 @@ startupProbe:
     httpGet:
       path: /health
       port: 8080
-    failureThreshold: 10
+    initialDelaySeconds: 10
+    failureThreshold: 15
     periodSeconds: 10
 readinessProbe:
   enabled: true
@@ -125,7 +126,8 @@ readinessProbe:
     httpGet:
       path: /health
       port: 8080
-    initialDelaySeconds: 15
+    initialDelaySeconds: 10
+    failureThreshold: 5
     periodSeconds: 10
 livenessProbe:
   enabled: true
@@ -134,7 +136,8 @@ livenessProbe:
       path: /health
       port: 8080
     initialDelaySeconds: 20
-    periodSeconds: 30
+    failureThreshold: 5
+    periodSeconds: 20
 # ---------------------------------------------------
 # Autoscaling
 # ---------------------------------------------------
