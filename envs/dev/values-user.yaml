@@ -75,8 +75,8 @@ configmap:
   name: user-configmap
   values:
     MONGO: "true"
-    REDIS_URL: "redis://redis:6379"         # "redis://redis-svc:6379"
-    MONGO_URL: "mongodb://mongodb-svc:27017/users"
+    REDIS_URL: "redis://redis:6379"                # "redis://redis-svc:6379"
+    MONGO_URL: "mongodb://mongodb:27017/users"     # "mongodb://mongodb-svc:27017/users"
 secret:
   create: false      # Creates through ESO 
   name: roboshop-dev-mysql-jwt-credentials    
