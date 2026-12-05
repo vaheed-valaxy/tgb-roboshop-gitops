@@ -52,13 +52,13 @@ annotations:
 # Security Context
 # ---------------------------------------------------
 podSecurityContext:
-  enabled: true
+  enabled: false
   values:
     fsGroup: 2000
     runAsNonRoot: true
     runAsUser: 1000
 containerSecurityContext:
-  enabled: true
+  enabled: false
   values:
     allowPrivilegeEscalation: false
     capabilities:
