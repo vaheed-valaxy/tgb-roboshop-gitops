@@ -74,12 +74,11 @@ configmap:
   enabled: true
   name: shipping-configmap
   values:
-    CART_ENDPOINT: "cart:8080"
-    DB_HOST: "roboshop-dev-mysql.cw1eikkk698o.us-east-1.rds.amazonaws.com"
+    CART_ENDPOINT: "cart-svc:8080"
+    DB_HOST: "roboshop-dev-mysql.ca9aykaigakf.us-east-1.rds.amazonaws.com"
 secret:
-  create: false # Creates through ESO 
-  name: roboshop-dev-mysql-jwt-credentials
-     
+  create: false      # Creates through ESO 
+  name: roboshop-dev-mysql-jwt-credentials   
 envFrom:
   enabled: true
   values:
@@ -118,8 +117,9 @@ readinessProbe:
     httpGet:
       path: /health
       port: 8080
-    initialDelaySeconds: 5
+    initialDelaySeconds: 10
     periodSeconds: 10
+    failureThreshold: 5
     timeoutSeconds: 3
 livenessProbe:
   enabled: true
@@ -128,7 +128,8 @@ livenessProbe:
       path: /health
       port: 8080
     initialDelaySeconds: 20
-    periodSeconds: 30
+    periodSeconds: 20
+    failureThreshold: 5
     timeoutSeconds: 3
 # ---------------------------------------------------
 # Autoscaling
