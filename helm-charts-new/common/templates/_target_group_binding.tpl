@@ -1,6 +1,6 @@
 {{- define "common.targetGroupBinding" }}
 
-{{- if .Values.targetGroupBinding.enabled }}
+{{- if (.Values.targetGroupBinding.enabled | default false) }}
 apiVersion: elbv2.k8s.aws/v1beta1
 kind: TargetGroupBinding
 metadata:
