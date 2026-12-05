@@ -1,6 +1,6 @@
 {{- define "common.hpa" }}
 
-{{- if .Values.autoscaling.enabled }}
+{{- if (.Values.autoscaling.enabled | default false) }}
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
