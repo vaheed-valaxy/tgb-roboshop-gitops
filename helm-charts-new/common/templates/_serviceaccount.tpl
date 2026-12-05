@@ -1,6 +1,6 @@
 {{- define "common.serviceAccount" }}
 
-{{- if .Values.serviceAccount.create }}
+{{- if (.Values.serviceAccount.create | default false) }}
 apiVersion: v1
 kind: ServiceAccount
 metadata:
