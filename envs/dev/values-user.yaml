@@ -103,28 +103,25 @@ resources:
 # Healthcheck Probes
 # ---------------------------------------------------
 startupProbe:
-  enabled: false
+  enabled: true
   values:
-    httpGet:
-      path: /
+    tcpSocket:
       port: 8080
     initialDelaySeconds: 10
     failureThreshold: 15
     periodSeconds: 10
 readinessProbe:
-  enabled: false
+  enabled: true
   values:
-    httpGet:
-      path: /
+    tcpSocket:
       port: 8080
     initialDelaySeconds: 10
     failureThreshold: 5
     periodSeconds: 10
 livenessProbe:
-  enabled: false
+  enabled: true
   values:
-    httpGet:
-      path: /
+    tcpSocket:
       port: 8080
     initialDelaySeconds: 20
     failureThreshold: 5
