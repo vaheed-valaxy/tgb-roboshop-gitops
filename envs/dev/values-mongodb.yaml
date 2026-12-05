@@ -35,7 +35,7 @@ deployment:
 # Service
 # ---------------------------------------------------
 service:
-  name: mongodb-svc
+  name: mongodb                  # mongodb-svc
   type: ClusterIP
   port: 27017
   targetPort: 27017
