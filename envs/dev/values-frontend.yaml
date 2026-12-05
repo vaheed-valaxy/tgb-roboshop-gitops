@@ -87,8 +87,8 @@ configmap:
     SNS_ENDPOINT: ""
     SNS_TOPIC_ARN: ""
 secret:
-  name: roboshop-dev-postgre-jwt-credentials
-  create: false       # Creates through ESO    
+  create: false       # Creates through ESO
+  name: roboshop-dev-postgre-jwt-credentials    
 envFrom:
   enabled: false
   values:
