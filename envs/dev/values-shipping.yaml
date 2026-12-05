@@ -178,3 +178,20 @@ tolerations:
       operator: Equal
       value: application
       effect: NoSchedule
+# ---------------------------------------------------
+# Volumes
+# ---------------------------------------------------
+volumes:
+  enabled: true
+  values:
+    - name: tmp
+      emptyDir: {}
+
+# ---------------------------------------------------
+# Volume Mounts
+# ---------------------------------------------------
+volumeMounts:
+  enabled: true
+  values:
+    - name: tmp
+      mountPath: /tmp
