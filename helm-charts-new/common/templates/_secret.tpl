@@ -1,6 +1,6 @@
 {{- define "common.secret" }}
 
-{{- if .Values.secret.create }}
+{{- if (.Values.secret.create | default false)}}
 apiVersion: v1
 kind: Secret
 metadata:
