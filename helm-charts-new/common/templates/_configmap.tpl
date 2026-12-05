@@ -1,6 +1,5 @@
 {{- define "common.configmap" }}
 
-
 {{- with .Values.configmap }}
 {{- if .enabled }}
 apiVersion: v1
