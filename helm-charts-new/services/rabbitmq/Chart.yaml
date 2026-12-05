@@ -1,5 +1,5 @@
 apiVersion: v2
-name: cart
+name: rabbitmq
 description: ROBOSHOP RABBITMQ Helm Chart
 type: application
 version: 1.0.0
