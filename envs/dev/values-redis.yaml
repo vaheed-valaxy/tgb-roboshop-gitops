@@ -12,7 +12,7 @@ image:
   ecr_repository: roboshop-dev/redis
   docker_registry: docker.io
   docker_repository: redis
-  tag: 7
+  tag: "7"
   digest: sha256:a5c6e8120a55cc2f541421a56847c9bfd1bcc485b711234f514c776f6ac8ff34
 containerName: redis
 imagePullPolicy: Always
