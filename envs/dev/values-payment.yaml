@@ -81,8 +81,7 @@ configmap:
     AMQP_HOST: "rabbitmq-svc"
 secret:
   create: false      # Creates through ESO
-  name: roboshop-dev-mysql-jwt-credentials
-      
+  name: roboshop-dev-mysql-jwt-credentials   
 envFrom:
   enabled: true
   values:
