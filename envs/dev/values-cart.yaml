@@ -74,8 +74,8 @@ configmap:
   enabled: true
   name: cart-configmap
   values:
-    REDIS_HOST: redis-svc
-    CATALOGUE_HOST: catalogue-svc
+    REDIS_HOST: redis             # redis-svc
+    CATALOGUE_HOST: catalogue     # catalogue-svc
     CATALOGUE_PORT: 8080
 secret:
   create: false      # Creates through ESO 
