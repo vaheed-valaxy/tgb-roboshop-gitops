@@ -1,6 +1,8 @@
 {{- define "common.configmap" }}
 
-{{- if .Values.configmap.enabled }}
+
+{{- with .Values.configmap }}
+{{- if .enabled }}
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -15,6 +17,8 @@ data:
   {{- range $key, $value := .Values.configmap.values }}
   {{ $key }}: {{ $value | quote }}
   {{- end }}
+{{- end }}
+
 {{- end }}
 {{- end }}
 
