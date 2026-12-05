@@ -82,7 +82,7 @@ secret:
   name: rabbitmq
   values:
     RABBITMQ_DEFAULT_USER: cm9ib3Nob3AK        # roboshop
-    RABBITMQ_DEFAULT_PASS: cm9ib3Nob3AxMjMK    # roboshop123    
+    RABBITMQ_DEFAULT_PASS: cm9ib3Nob3AxMjMK    # roboshop123
 envFrom:
   enabled: true
   values:
