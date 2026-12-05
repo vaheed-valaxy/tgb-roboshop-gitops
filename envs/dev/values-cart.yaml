@@ -105,8 +105,7 @@ resources:
 startupProbe:
   enabled: true
   values:
-    httpGet:
-      path: /
+    tcpSocket:
       port: 8080
     initialDelaySeconds: 10
     failureThreshold: 15
@@ -114,8 +113,7 @@ startupProbe:
 readinessProbe:
   enabled: true
   values:
-    httpGet:
-      path: /
+    tcpSocket:
       port: 8080
     initialDelaySeconds: 10
     failureThreshold: 5
@@ -123,8 +121,7 @@ readinessProbe:
 livenessProbe:
   enabled: true
   values:
-    httpGet:
-      path: /
+    tcpSocket:
       port: 8080
     initialDelaySeconds: 20
     failureThreshold: 5
