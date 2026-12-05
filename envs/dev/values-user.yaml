@@ -35,7 +35,7 @@ deployment:
 # Service
 # ---------------------------------------------------
 service:
-  name: user-svc
+  name: user                   # user-svc
   type: ClusterIP
   port: 8080
   targetPort: 8080
@@ -75,7 +75,7 @@ configmap:
   name: user-configmap
   values:
     MONGO: "true"
-    REDIS_URL: "redis://redis-svc:6379"
+    REDIS_URL: "redis://redis:6379"         # "redis://redis-svc:6379"
     MONGO_URL: "mongodb://mongodb-svc:27017/users"
 secret:
   create: false      # Creates through ESO 
