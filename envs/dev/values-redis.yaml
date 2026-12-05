@@ -35,7 +35,7 @@ deployment:
 # Service
 # ---------------------------------------------------
 service:
-  name: redis-svc
+  name: redis                     # redis-svc
   type: ClusterIP
   port: 6379
   targetPort: 6379
