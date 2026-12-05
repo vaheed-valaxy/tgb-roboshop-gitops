@@ -86,7 +86,7 @@ envFrom:
     - configMapRef:
         name: cart-configmap
     # - secretRef:
-    #     name: roboshop-dev-mysql-jwt-credentials # Creates through ESO   
+    #     name: roboshop-dev-mysql-jwt-credentials     # Creates through ESO   
 # ---------------------------------------------------
 # Limits & Requests
 # ---------------------------------------------------
@@ -108,7 +108,8 @@ startupProbe:
     httpGet:
       path: /
       port: 8080
-    failureThreshold: 10
+    initialDelaySeconds: 10
+    failureThreshold: 15
     periodSeconds: 10
 readinessProbe:
   enabled: true
@@ -116,7 +117,8 @@ readinessProbe:
     httpGet:
       path: /
       port: 8080
-    initialDelaySeconds: 15
+    initialDelaySeconds: 10
+    failureThreshold: 5
     periodSeconds: 10
 livenessProbe:
   enabled: true
@@ -124,7 +126,8 @@ livenessProbe:
     httpGet:
       path: /
       port: 8080
-    initialDelaySeconds: 20
+    initialDelaySeconds: 15
+    failureThreshold: 5
     periodSeconds: 30
 # ---------------------------------------------------
 # Autoscaling
