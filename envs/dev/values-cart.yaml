@@ -78,8 +78,8 @@ configmap:
     CATALOGUE_HOST: catalogue-svc
     CATALOGUE_PORT: 8080
 secret:
-  name: roboshop-dev-mysql-jwt-credentials
-  create: false # Creates through ESO    
+  create: false      # Creates through ESO 
+  name: roboshop-dev-mysql-jwt-credentials   
 envFrom:
   enabled: true
   values:
