@@ -52,13 +52,13 @@ annotations:
 # Security Context
 # ---------------------------------------------------
 podSecurityContext:
-  enabled: true
+  enabled: false
   values:
     fsGroup: 2000
     runAsNonRoot: true
     runAsUser: 1000
 containerSecurityContext:
-  enabled: true
+  enabled: false
   values:
     allowPrivilegeEscalation: false
     capabilities:
@@ -102,7 +102,7 @@ resources:
 # Healthcheck Probes
 # ---------------------------------------------------
 startupProbe:
-  enabled: true
+  enabled: false
   values:
     httpGet:
       path: /
@@ -111,7 +111,7 @@ startupProbe:
     failureThreshold: 15
     periodSeconds: 10
 readinessProbe:
-  enabled: true
+  enabled: false
   values:
     httpGet:
       path: /
@@ -120,7 +120,7 @@ readinessProbe:
     failureThreshold: 5
     periodSeconds: 10
 livenessProbe:
-  enabled: true
+  enabled: false
   values:
     httpGet:
       path: /
