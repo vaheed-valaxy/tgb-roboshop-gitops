@@ -35,7 +35,7 @@ deployment:
 # Service
 # ---------------------------------------------------
 service:
-  name: frontend-svc
+  name: frontend                 # frontend-svc
   type: ClusterIP
   port: 8080
   targetPort: 8080
