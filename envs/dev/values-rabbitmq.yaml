@@ -40,6 +40,34 @@ service:
   port: 5672
   targetPort: 5672
 # ---------------------------------------------------
+# Pod Annotations
+# ---------------------------------------------------
+annotations:
+  enabled: false
+  enable_checksum: true
+  checksum_file: configmap.yaml
+  values:
+    reloader.stakater.com/auto: "true"
+# ---------------------------------------------------
+# Security Context
+# ---------------------------------------------------
+podSecurityContext:
+  enabled: false
+  values:
+    fsGroup: 2000
+    runAsNonRoot: true
+    runAsUser: 1000
+containerSecurityContext:
+  enabled: false
+  values:
+    allowPrivilegeEscalation: false
+    capabilities:
+      drop:
+        - ALL
+    readOnlyRootFilesystem: true
+    runAsNonRoot: true
+    runAsUser: 1000 
+# ---------------------------------------------------
 # Configmaps & Secrets
 # ---------------------------------------------------
 configmap:
@@ -56,7 +84,7 @@ secret:
     RABBITMQ_DEFAULT_USER: cm9ib3Nob3AK        # roboshop
     RABBITMQ_DEFAULT_PASS: cm9ib3Nob3AxMjMK    # roboshop123    
 envFrom:
-  enabled: true
+  enabled: false
   values:
     - secretRef:
         name: rabbitmq   
@@ -103,6 +131,36 @@ livenessProbe:
       port: 8080
     initialDelaySeconds: 20
     periodSeconds: 30
+# ---------------------------------------------------
+# Autoscaling
+# ---------------------------------------------------
+autoscaling:
+  enabled: false
+  values:
+    name: cart-hpa
+    minReplicas: 1
+    maxReplicas: 3
+    targetCPUUtilizationPercentage: 70
+    targetMemoryUtilizationPercentage: 80
+# ---------------------------------------------------
+# Service Account
+# ---------------------------------------------------
+serviceAccount:
+  create: false
+  values:
+    name: cart-sa
+    annotations:
+      eks.amazonaws.com/role-arn: "arn:aws:iam::254405569649:role/roboshop-dev-cart-role"
+# ---------------------------------------------------
+# Target Group Binding
+# ---------------------------------------------------
+targetGroupBinding:
+  enabled: false
+  values:
+    name: roboshop-dev-cart-tgb
+    targetType: "ip"
+    targetGroupName: roboshop-dev-cart-tg
+    # targetGroupARN: "REPLACE_WITH_TERRAFORM_OUTPUT"
 # ---------------------------------------------------
 # Node Selectors
 # ---------------------------------------------------
