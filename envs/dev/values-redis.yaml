@@ -40,46 +40,18 @@ service:
   port: 6379
   targetPort: 6379
 # ---------------------------------------------------
-# Pod Annotations
-# ---------------------------------------------------
-annotations:
-  enabled: false
-  enable_checksum: true
-  checksum_file: configmap.yaml
-  values:
-    reloader.stakater.com/auto: "true"
-# ---------------------------------------------------
-# Security Context
-# ---------------------------------------------------
-podSecurityContext:
-  enabled: false
-  values:
-    fsGroup: 2000
-    runAsNonRoot: true
-    runAsUser: 1000
-containerSecurityContext:
-  enabled: false
-  values:
-    allowPrivilegeEscalation: false
-    capabilities:
-      drop:
-        - ALL
-    readOnlyRootFilesystem: true
-    runAsNonRoot: true
-    runAsUser: 1000
-# ---------------------------------------------------
 # Configmaps & Secrets
 # ---------------------------------------------------
 configmap:
   enabled: false
   name: redis-configmap
   values:
-    REDIS_HOST: redis
-    CATALOGUE_HOST: catalogue
+    REDIS_HOST: redis-svc
+    CATALOGUE_HOST: catalogue-svc
     CATALOGUE_PORT: 8080
 secret:
-  name: roboshop-dev-mysql-jwt-credentials
-  create: false          # Creates through ESO    
+  create: false          # Creates through ESO
+  name: roboshop-dev-mysql-jwt-credentials    
 envFrom:
   enabled: false
   values:
@@ -126,36 +98,6 @@ livenessProbe:
       port: 8080
     initialDelaySeconds: 20
     periodSeconds: 30
-# ---------------------------------------------------
-# Autoscaling
-# ---------------------------------------------------
-autoscaling:
-  enabled: false
-  values:
-    name: redis-hpa
-    minReplicas: 1
-    maxReplicas: 3
-    targetCPUUtilizationPercentage: 70
-    targetMemoryUtilizationPercentage: 80
-# ---------------------------------------------------
-# Service Account
-# ---------------------------------------------------
-serviceAccount:
-  create: false
-  values:
-    name: redis-sa
-    annotations:
-      eks.amazonaws.com/role-arn: "arn:aws:iam::254405569649:role/roboshop-dev-redis-role"
-# ---------------------------------------------------
-# Target Group Binding
-# ---------------------------------------------------
-targetGroupBinding:
-  enabled: false
-  values:
-    name: roboshop-dev-redis-tgb
-    targetType: "ip"
-    targetGroupName: roboshop-dev-redis-tg
-    # targetGroupARN: "REPLACE_WITH_TERRAFORM_OUTPUT"
 # ---------------------------------------------------
 # Node Selectors
 # ---------------------------------------------------
