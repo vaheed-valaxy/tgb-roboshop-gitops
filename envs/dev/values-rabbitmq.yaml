@@ -89,7 +89,7 @@ envFrom:
     # - configMapRef:
     #     name: rabbitmq-configmap
     - secretRef:
-        name: roboshop-dev-mysql-rabbitmq-credentials    # Creates through ESO   
+        name: roboshop-dev-rabbitmq-credentials      # Creates through ESO   
 # ---------------------------------------------------
 # Limits & Requests
 # ---------------------------------------------------
