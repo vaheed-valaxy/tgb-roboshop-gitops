@@ -81,14 +81,14 @@ configmap:
     AMQP_HOST: "rabbitmq"       # "rabbitmq-svc"
 secret:
   create: false      # Creates through ESO
-  name: roboshop-dev-mysql-rabbitmq-credentials   
+  name: roboshop-dev-payment-credentials   
 envFrom:
   enabled: true
   values:
     - configMapRef:
         name: payment-configmap
     - secretRef:
-        name: roboshop-dev-mysql-rabbitmq-credentials    # Creates through ESO   
+        name: roboshop-dev-payment-credentials      # Creates through ESO   
 # ---------------------------------------------------
 # Limits & Requests
 # ---------------------------------------------------
@@ -107,7 +107,8 @@ resources:
 startupProbe:
   enabled: true
   values:
-    tcpSocket:
+    httpGet:
+      path: /health
       port: 8080
     initialDelaySeconds: 10
     failureThreshold: 15
@@ -115,7 +116,8 @@ startupProbe:
 readinessProbe:
   enabled: true
   values:
-    tcpSocket:
+    httpGet:
+      path: /health
       port: 8080
     initialDelaySeconds: 10
     failureThreshold: 5
@@ -123,7 +125,8 @@ readinessProbe:
 livenessProbe:
   enabled: true
   values:
-    tcpSocket:
+    httpGet:
+      path: /health
       port: 8080
     initialDelaySeconds: 20
     failureThreshold: 5
