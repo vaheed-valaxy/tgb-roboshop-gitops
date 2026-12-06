@@ -81,14 +81,14 @@ configmap:
     AMQP_HOST: "rabbitmq"       # "rabbitmq-svc"
 secret:
   create: false      # Creates through ESO
-  name: roboshop-dev-mysql-jwt-credentials   
+  name: roboshop-dev-mysql-rabbitmq-credentials   
 envFrom:
   enabled: true
   values:
     - configMapRef:
         name: payment-configmap
-    # - secretRef:
-    #     name: roboshop-dev-postgre-jwt-credentials # Creates through ESO   
+    - secretRef:
+        name: roboshop-dev-mysql-rabbitmq-credentials    # Creates through ESO   
 # ---------------------------------------------------
 # Limits & Requests
 # ---------------------------------------------------
