@@ -78,20 +78,18 @@ configmap:
     CATALOGUE_HOST: catalogue
     CATALOGUE_PORT: 8080
 secret:
-  create: true  
+  create: false  
   name: rabbitmq
   values:
     RABBITMQ_DEFAULT_USER: roboshop
     RABBITMQ_DEFAULT_PASS: roboshop123
 envFrom:
   enabled: true
-  values:
-    - secretRef:
-        name: rabbitmq   
+  values: 
     # - configMapRef:
     #     name: rabbitmq-configmap
-    # - secretRef:
-    #     name: roboshop-dev-mysql-jwt-credentials # Creates through ESO   
+    - secretRef:
+        name: roboshop-dev-mysql-rabbitmq-credentials    # Creates through ESO   
 # ---------------------------------------------------
 # Limits & Requests
 # ---------------------------------------------------
