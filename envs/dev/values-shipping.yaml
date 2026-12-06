@@ -78,14 +78,14 @@ configmap:
     DB_HOST: "roboshop-dev-mysql.ca9aykaigakf.us-east-1.rds.amazonaws.com"
 secret:
   create: false      # Creates through ESO 
-  name: roboshop-dev-mysql-jwt-credentials   
+  name: roboshop-dev-mysql-rabbitmq-credentials   
 envFrom:
   enabled: true
   values:
     - configMapRef:
         name: shipping-configmap
     - secretRef:
-        name: roboshop-dev-mysql-jwt-credentials # Creates through ESO   
+        name: roboshop-dev-mysql-rabbitmq-credentials      # Creates through ESO   
 # ---------------------------------------------------
 # Limits & Requests
 # ---------------------------------------------------
