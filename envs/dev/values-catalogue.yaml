@@ -51,12 +51,14 @@ annotations:
 # ---------------------------------------------------
 # Security Context
 # ---------------------------------------------------
+# POD
 podSecurityContext:
   enabled: true
   values:
     fsGroup: 2222
     runAsNonRoot: true
     runAsUser: 1111
+# CONTAINER
 containerSecurityContext:
   enabled: true
   values:
