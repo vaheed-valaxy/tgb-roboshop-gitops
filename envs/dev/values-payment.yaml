@@ -60,7 +60,7 @@ podSecurityContext:
     runAsUser: 1111
 # CONTAINER
 containerSecurityContext:
-  enabled: false
+  enabled: true
   values:
     allowPrivilegeEscalation: false
     capabilities:
