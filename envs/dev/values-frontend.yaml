@@ -187,3 +187,29 @@ tolerations:
       operator: Equal
       value: application
       effect: NoSchedule
+# ---------------------------------------------------
+# Volumes & Volume Mounts
+# ---------------------------------------------------
+volumes:
+  enabled: true
+  values:
+    - name: nginx-tmp
+      emptyDir: {}
+
+    - name: nginx-cache
+      emptyDir: {}
+
+    - name: nginx-run
+      emptyDir: {}
+
+volumeMounts:
+  enabled: true
+  values:
+    - name: nginx-tmp
+      mountPath: /tmp
+
+    - name: nginx-cache
+      mountPath: /var/cache/nginx
+
+    - name: nginx-run
+      mountPath: /var/run
