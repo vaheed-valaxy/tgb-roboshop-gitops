@@ -165,14 +165,14 @@ targetGroupBinding:
 # Node Selectors
 # ---------------------------------------------------
 nodeSelector:
-  enabled: true
+  enabled: false
   values:
     workload: application
 # ---------------------------------------------------
 # Tolerations
 # ---------------------------------------------------
 tolerations:
-  enabled: true
+  enabled: false
   values:
     - key: dedicated
       operator: Equal
