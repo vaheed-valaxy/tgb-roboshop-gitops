@@ -119,7 +119,7 @@ startupProbe:
     httpGet:
       path: /health
       port: 8080
-    initialDelaySeconds: 10
+    initialDelaySeconds: 15
     failureThreshold: 15
     periodSeconds: 10
 readinessProbe:
@@ -164,7 +164,7 @@ serviceAccount:
 # Target Group Binding
 # ---------------------------------------------------
 targetGroupBinding:
-  enabled: false
+  enabled: true
   values:
     name: roboshop-dev-frontend-tgb
     targetType: "ip"
