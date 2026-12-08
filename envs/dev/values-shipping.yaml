@@ -77,7 +77,7 @@ configmap:
   name: shipping-configmap
   values:
     CART_ENDPOINT: "cart:8080"       # "cart-svc:8080"
-    DB_HOST: "roboshop-dev-mysql.ca9aykaigakf.us-east-1.rds.amazonaws.com"
+    DB_HOST: mysql  # "roboshop-dev-mysql.ca9aykaigakf.us-east-1.rds.amazonaws.com"
 secret:
   create: false      # Creates through ESO 
   name: roboshop-dev-mysql-credentials  
