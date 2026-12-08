@@ -164,7 +164,7 @@ serviceAccount:
 # Target Group Binding
 # ---------------------------------------------------
 targetGroupBinding:
-  enabled: false
+  enabled: true
   values:
     name: roboshop-dev-frontend-tgb
     targetType: "ip"
